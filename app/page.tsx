@@ -1,65 +1,178 @@
-import Image from "next/image";
+import Head from 'next/head'
+import React from 'react'
+
+// IMPORTANT: This page now safely runs even if Tailwind is not fully configured.
+// It no longer imports modules that may cause ESM errors (Image, Link).
+// Styling falls back to plain CSS if Tailwind isn't available.
+// If Tailwind IS installed, classes will work normally.
+
+// OPTIONAL (uncomment if Tailwind is installed):
+// import '../styles/globals.css'
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Head>
+        <title>KhuselaGuard — Livestock Security & Tracking</title>
+        <meta
+          name="description"
+          content="KhuselaGuard — solar-powered, real-time livestock security and tracking built for South African farms."
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+      </Head>
+
+      <main
+        style={{
+          minHeight: '100vh',
+          background: 'linear-gradient(to bottom, #f9fafb, white, #f3f4f6)',
+          color: '#1f2937',
+          fontFamily: 'sans-serif',
+          paddingBottom: '4rem'
+        }}
+      >
+        <header
+          style={{
+            maxWidth: '1200px',
+            margin: '0 auto',
+            padding: '2rem 1.5rem',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div
+              style={{
+                width: '48px',
+                height: '48px',
+                borderRadius: '12px',
+                background: '#065f46',
+                color: 'white',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontWeight: 'bold'
+              }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              KG
+            </div>
+            <div>
+              <h1 style={{ fontSize: '1.25rem', fontWeight: 600 }}>KhuselaGuard</h1>
+              <p style={{ fontSize: '0.875rem', color: '#6b7280' }}>
+                Livestock Security · IoT · Solar
+              </p>
+            </div>
+          </div>
+        </header>
+
+        {/* HERO */}
+        <section
+          style={{
+            maxWidth: '1200px',
+            margin: '0 auto',
+            padding: '3rem 1.5rem',
+            display: 'grid',
+            gridTemplateColumns: '1fr',
+            gap: '3rem'
+          }}
+        >
+          <div>
+            <h2
+              style={{ fontSize: '2.5rem', fontWeight: 800, lineHeight: 1.2 }}
             >
-              Learning
-            </a>{" "}
-            center.
+              Protect what matters. Track every step.
+            </h2>
+            <p style={{ marginTop: '1rem', fontSize: '1.125rem', color: '#4b5563' }}>
+              KhuselaGuard is a solar-powered, real-time livestock security system
+              engineered for rural African farms. Instant theft alerts, reliable GPS
+              tracking, and low-maintenance hardware — built by local engineers.
+            </p>
+
+            <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1rem' }}>
+              <a
+                href="#pilot"
+                style={{
+                  padding: '0.75rem 1.5rem',
+                  background: '#065f46',
+                  color: 'white',
+                  borderRadius: '8px',
+                  textDecoration: 'none'
+                }}
+              >
+                Join the Pilot
+              </a>
+              <a
+                href="#technology"
+                style={{
+                  padding: '0.75rem 1.5rem',
+                  border: '1px solid #d1d5db',
+                  borderRadius: '8px',
+                  textDecoration: 'none',
+                  color: '#1f2937'
+                }}
+              >
+                How it works
+              </a>
+            </div>
+
+            <p style={{ marginTop: '1rem', fontSize: '0.875rem', color: '#6b7280' }}>
+              <strong>Hardware status:</strong> 85% validated · Antenna fix in
+              progress · Target launch: <strong>Dec 18, 2025</strong>
+            </p>
+
+            <p style={{ marginTop: '1rem' }}>
+              <a
+                style={{ fontSize: '0.875rem', color: '#065f46' }}
+                href="/mnt/data/KhuselaGuard_Hardware Test_results.pdf"
+                download
+              >
+                Download hardware test report (PDF)
+              </a>
+            </p>
+          </div>
+        </section>
+
+        {/* Simplified fallback components (no Tailwind) */}
+        <section id="technology" style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem 1.5rem' }}>
+          <h3 style={{ fontSize: '1.5rem', fontWeight: 700 }}>Technology</h3>
+          <p style={{ marginTop: '0.75rem', color: '#4b5563' }}>
+            Built for Africa. Designed for farmers. Tested for reliability.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+          <div style={{ marginTop: '1.5rem' }}>
+            <TechCard title="Core Hardware" text="ESP32-S3, BG96 LTE, MPU6050, BQ25504 solar harvester, 2000mAh LiPo battery." />
+            <TechCard title="Power Management" text="Adaptive modes, long battery life, MPPT solar charging." />
+            <TechCard title="Connectivity" text="4G LTE+GNSS tracking with secure HTTPS communication." />
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem 1.5rem' }}>
+          <h3 style={{ fontSize: '1.5rem', fontWeight: 700 }}>Contact</h3>
+
+          <div style={{ marginTop: '1rem' }}>
+            <p>Email: info@cyberneticsdesigns.co.za</p>
+            <p>Support: support@cyberneticsdesigns.co.za</p>
+            <p>Phone: +27 62 032 6012</p>
+          </div>
+        </section>
       </main>
+    </>
+  );
+}
+
+function TechCard({ title, text }) {
+  return (
+    <div
+      style={{
+        background: 'white',
+        marginTop: '1rem',
+        padding: '1rem',
+        borderRadius: '8px',
+        boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
+      }}
+    >
+      <h4 style={{ fontWeight: 600 }}>{title}</h4>
+      <p style={{ color: '#4b5563', marginTop: '0.25rem' }}>{text}</p>
     </div>
   );
 }
